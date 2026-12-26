@@ -8,10 +8,11 @@ Read in this order. Each step adds one idea to the one before.
 2. [Who may talk to it](guides/2-who-may-talk.md)
 3. [What a message may trigger](guides/3-what-a-message-may-trigger.md)
 4. [More tools for the agent](guides/4-tools.md)
+5. [A bridged messenger](guides/5-bridged-messenger.md)
 
 ## Further
 
-- [A bridged messenger, a full set of objects](examples/messenger.yaml)
+- [A full set of objects for a bridged messenger](examples/messenger.yaml)
 - [Limits](limits.md)
 - [Runbook](runbook.md)
 

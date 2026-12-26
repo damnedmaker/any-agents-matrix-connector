@@ -28,6 +28,13 @@ description = "Run all tests under the race detector (needs cgo and a C compiler
 env = { CGO_ENABLED = "1" }
 run = 'KUBEBUILDER_ASSETS="$(setup-envtest use 1.37.0 -p path)" go test -race -count=1 -tags nodynamic ./...'
 
+[tasks.capture]
+description = "Make the pictures of docs/images again, from a local API server and fake homeserver and operator"
+run = """
+KUBEBUILDER_ASSETS="$(setup-envtest use 1.37.0 -p path)" go test -v -count=1 -tags nodynamic,capture -run '^TestCapture$' ./internal/app
+scripts/check-docs.sh
+"""
+
 [tasks.generate]
 description = "Generate the deepcopy code and the CRDs of api/v1alpha1 (CRDs into charts/any-agents-matrix-connector-crds)"
 run = "scripts/generate.sh"

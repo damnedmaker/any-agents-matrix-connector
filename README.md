@@ -20,7 +20,7 @@ flowchart LR
 - [Rules for who is heard](docs/guides/2-who-may-talk.md) and whose words are marked as an owner's
 - [Filters for what a message may trigger](docs/guides/3-what-a-message-may-trigger.md): slash, `@` and `!` commands are off
 - [Tools for the agent](docs/reference/tools.md): send, send a file, react, read attachments and history
-- [Bridged messengers](docs/examples/messenger.yaml): a chat of a Matrix bridge is a room like any other
+- [Bridged messengers](docs/guides/5-bridged-messenger.md): a chat of a Matrix bridge is a room like any other
 
 ## Quick start
 
@@ -33,6 +33,8 @@ kubectl -n sessions create secret generic matrix-bot --from-file=token=/dev/stdi
 kubectl apply -f first-room.yaml
 kubectl -n sessions get amc,amr
 ```
+
+![The connector and the room after step 1, both accepted](docs/images/step-1-objects.svg)
 
 Write in the room: the agent answers there. Next: [step 2, who may talk to it](docs/guides/2-who-may-talk.md).
 
@@ -47,7 +49,7 @@ The full list is in [limits](docs/limits.md).
 
 ## Documentation
 
-- [The path](docs/README.md): from one room to more tools for the agent
+- [The path](docs/README.md): from one room to a bridged messenger
 - [Limits](docs/limits.md) and the [runbook](docs/runbook.md)
 - Reference: [objects](docs/reference/objects.md), [prompts](docs/reference/prompts.md), [tools](docs/reference/tools.md), [configuration](docs/reference/configuration.md)
 

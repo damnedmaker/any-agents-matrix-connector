@@ -51,6 +51,11 @@ if [ "${#steps[@]}" -gt 0 ]; then
   [ "$(block README.md '```sh')" = "$first" ] || bad "README.md quick start differs from ${steps[0]}"
 fi
 
+# Every picture is one that mise run capture writes.
+while IFS= read -r f; do
+  grep -qF "\"$(basename "$f")\"" internal/app/capture_test.go || bad "$f is not written by the capture task"
+done < <(find docs -type f | grep -iE '\.(svg|png|jpe?g|gif|webp)$')
+
 # Claims that nothing supports today.
 if grep -niwE 'stable|production[- ]ready|secure by default' README.md docs/README.md >&2; then
   bad "unsupported claim in a README"

@@ -35,6 +35,7 @@ All packages are under `internal/` except `cmd/` and `api/`.
     mise run licenses
     mise run check:chart      # the chart renders and release.yml publishes both charts
     mise run check:hygiene
+    mise run capture          # the pictures of docs/images (internal/app/capture_test.go)
     mise run smoke:image IMAGE
     mise run release:snapshot # needs Docker
 
