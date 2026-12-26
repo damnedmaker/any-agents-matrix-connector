@@ -12,7 +12,10 @@ bad() { echo "hygiene: $*" >&2; fail=1; }
 # owner paths this project uses; Go module paths in .go, go.mod and go.sum are
 # covered by `go list -m all` below and the licenses job.
 public='www.apache.org|json-schema.org|matrix.to|pkg\.go\.dev|git\.k8s\.io|([A-Za-z0-9-]+\.)+matrix\.svc\.cluster\.local'
-allowed_paths='github\.com/(szymonrychu/(any-agents-matrix-connector|any-agents-session-operator|any-sdd|any-rag)|gitleaks/gitleaks|google/go-licenses)|github\.com/segmentio/asm$|ghcr\.io/szymonrychu/(any-agents-matrix-connector|any-agents-session-operator|any-sdd|any-rag|charts)|docker\.io/example/|gcr\.io/distroless/'
+# The README lists the other any projects, one line each, so every public one may be linked, the two
+# without an image or chart of ours (any-skills, any-secrets) too. Links only: the module check holds.
+siblings='any-agents-session-operator|any-sdd|any-rag|any-secrets|any-skills'
+allowed_paths='github\.com/(szymonrychu/(any-agents-matrix-connector|'"$siblings"')|gitleaks/gitleaks|google/go-licenses)|github\.com/segmentio/asm$|ghcr\.io/szymonrychu/(any-agents-matrix-connector|any-agents-session-operator|any-sdd|any-rag|charts)|docker\.io/example/|gcr\.io/distroless/'
 scan() { git ls-files -z -- . ':!*_test.go' "$@" | xargs -0 grep -IhoE "$pat" | sort -u; }
 host_of() { sed -E 's#^https?://##; s#[/?\#].*##; s#.*@##; s#[^A-Za-z0-9.-].*##'; }
 pat='https?://[^][[:space:]"'"'"'<>()`]+'

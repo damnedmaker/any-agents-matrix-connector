@@ -21,7 +21,7 @@ All packages are under `internal/` except `cmd/` and `api/`.
 - `internal/policy`: whether a message names the bot
 - `internal/metrics`, `internal/errkind`, `internal/health`, `internal/version`: metrics, error kinds for logs, `/healthz` and `/readyz`, build info injected via ldflags
 - `internal/crdtest`: envtest with the CRDs; `internal/chartrbac`: what the Role of the chart allows
-- `charts/`: the connector and its CRDs; `docs/examples`, `docs/runbook.md`
+- `charts/`: the connector and its CRDs; `docs/README.md` (the numbered path), `docs/guides`, `docs/reference`, `docs/limits.md`, `docs/examples`, `docs/runbook.md`
 
 ## Commands
 
