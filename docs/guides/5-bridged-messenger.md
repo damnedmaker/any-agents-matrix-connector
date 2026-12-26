@@ -14,7 +14,7 @@ You need:
 
 ## Log the bot in
 
-The bot's Matrix user is the one that logs in to the bridge, so sign in as the bot with a Matrix client, start a chat with the bridge bot (for Messenger usually `@facebookbot:example.com`) and send `login`. Follow [the bridge's steps](https://docs.mau.fi/bridges/go/meta/authentication.html). The bridge then invites the bot to a room for each chat it shows. In the client, note the id of the room you want, and the user ids of the people in it.
+The bot's Matrix user is the one that logs in to the bridge, so sign in as the bot with a Matrix client, start a chat with the bridge bot (for Messenger usually `@facebookbot:example.com`) and send `login <mode>`, for Messenger `login messenger` or `login facebook` (plain `login` only lists the modes). Follow [the bridge's steps](https://docs.mau.fi/bridges/go/meta/authentication.html). The bridge then invites the bot to a room for each chat it shows. In the client, note the id of the room you want, and the user ids of the people in it.
 
 ## The objects
 

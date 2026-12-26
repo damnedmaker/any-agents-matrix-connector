@@ -20,6 +20,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/tools/clientcmd"
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/szymonrychu/any-agents-matrix-connector/internal/app"
 	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
@@ -39,10 +40,11 @@ func TestCapture(t *testing.T) {
 	op.AddPool(ns, "chat", "chat-token")
 	op.AddSession(ns, "s1", "uid-1", "chat", "matrix/first")
 	hs := fakesynapse.New(t)
-	hs.AddRoom(roomID, nil, map[string]string{bot: "Bot", alice: "Alice Example"})
+	hs.AddRoom(roomID, nil, map[string]string{bot: "Bot", alice: "Alice Example", "@carol:example.com": "Carol Example"})
+	first := room(c, "first", "chat", roomID)
 	con := connector(c, "chat", bot, hs.URL)
 	con.Spec.AccessTokenSecretRef.Name = "matrix-bot"
-	create(t, c, secret(c, "chat-token", "chat-token"), secret(c, "matrix-bot", hs.Token), con, room(c, "first", "chat", roomID))
+	create(t, c, secret(c, "chat-token", "chat-token"), secret(c, "matrix-bot", hs.Token), con, first)
 
 	tools, files, metrics := freeAddr(t), freeAddr(t), freeAddr(t)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -85,7 +87,7 @@ func TestCapture(t *testing.T) {
 	})
 	call(t, session, "matrix_send", map[string]any{"text": "Hello, Alice."})
 	var counted []string
-	eventually(t, "the counters", func() bool {
+	counters := func() string {
 		counted = nil
 		_, body := get("http://" + metrics + "/metrics")
 		for line := range strings.Lines(body) {
@@ -93,9 +95,27 @@ func TestCapture(t *testing.T) {
 				counted = append(counted, line)
 			}
 		}
-		return len(counted) >= 2
+		return "$ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'\n" + strings.Join(counted, "")
+	}
+	var shown string
+	eventually(t, "the counters", func() bool { shown = counters(); return len(counted) == 3 })
+	picture(t, "step-1-counters.svg", shown)
+
+	// Step 2: only Alice is heard, so a message of Carol is ignored. Nothing tells when the
+	// connector has read the change, hence the wait.
+	if err := c.Client.Patch(t.Context(), first, client.RawPatch("application/merge-patch+json", []byte(`{"spec":{"allowedSenders":["`+alice+`"]}}`))); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(2 * time.Second)
+	hs.PostType(roomID, "@carol:example.com", "m.room.message", map[string]any{"msgtype": "m.text", "body": "hi"}, time.Now().UnixMilli())
+	eventually(t, "the ignored message", func() bool {
+		shown = counters()
+		return strings.Contains(shown, `result="ignored"} 2`)
 	})
-	picture(t, "step-1-counters.svg", "$ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'\n"+strings.Join(counted, ""))
+	if !strings.Contains(shown, `result="posted"} 1`) {
+		t.Fatalf("the message of Carol reached the pool:\n%s", shown)
+	}
+	picture(t, "step-2-counters.svg", shown)
 }
 
 func writeKubeconfig(t *testing.T, c *crdtest.Cluster) string {

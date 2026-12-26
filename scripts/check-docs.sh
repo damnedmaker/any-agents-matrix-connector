@@ -52,9 +52,9 @@ if [ "${#steps[@]}" -gt 0 ]; then
 fi
 
 # Every picture is one that mise run capture writes.
-for f in docs/images/*; do
+while IFS= read -r f; do
   grep -qF "\"$(basename "$f")\"" internal/app/capture_test.go || bad "$f is not written by the capture task"
-done
+done < <(find docs -type f | grep -iE '\.(svg|png|jpe?g|gif|webp)$')
 
 # Claims that nothing supports today.
 if grep -niwE 'stable|production[- ]ready|secure by default' README.md docs/README.md >&2; then
