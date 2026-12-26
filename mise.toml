@@ -56,10 +56,11 @@ description = "Lint and render the chart; release.yml publishes both charts with
 run = "scripts/check-chart.sh"
 
 [tasks."check:hygiene"]
-description = "Check project hygiene: URL hosts are example domains, loopback or allowed public sites; no sibling modules; project files and mise tasks; actions pinned by SHA; relative links"
+description = "Check project hygiene: URL hosts are example domains, loopback or allowed public sites; no sibling modules; project files and mise tasks; actions pinned by SHA; relative links and documentation rules"
 run = """
 scripts/check-hygiene.sh
 scripts/check-links.sh
+scripts/check-docs.sh
 """
 
 [tasks."smoke:image"]
