@@ -11,7 +11,7 @@ They are Go templates with these fields, empty where they do not apply:
 | `.text` | the message, or the caption of a file |
 | `.headed` | in `startPrompt`: `.text` is a reply or file that the built in template already headed |
 | `.quoted.eventId`, `.quoted.sender.name`, `.quoted.text` | the message replied to, at most 500 characters |
-| `.quoted.own`, `.quoted.withheld`, `.quoted.missing` | it is the bot's; its sender is not in `allowedSenders`; it cannot be read |
+| `.quoted.own`, `.quoted.withheld`, `.quoted.missing` | it is the bot's; its sender is not in `allowedSenders`, so only its id is there; it cannot be read |
 | `.file.kind`, `.file.name`, `.file.type`, `.file.openable` | `image`, `file`, `video`, `audio` or `sticker`; false for video and audio |
 
 The function `json` quotes a value as one line. A filled prompt over 256 KiB is not sent.
