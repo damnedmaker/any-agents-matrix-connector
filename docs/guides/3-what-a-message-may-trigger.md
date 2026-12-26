@@ -23,6 +23,6 @@ spec:
   enableSlashCommands: true
 ```
 
-`/compact` written in the room is now typed into the living session. See [what each flag does](../reference/prompts.md#what-a-message-can-make-claude-code-do).
+`robot /compact` written in the room now types `/compact` into the living session: with `trigger: Mention` it needs the mention. See [what each flag does](../reference/prompts.md#what-a-message-can-make-claude-code-do).
 
 Next: [step 4, more tools](4-tools.md).

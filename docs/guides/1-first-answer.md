@@ -17,7 +17,7 @@ Save as `values.yaml`, with the address of your operator's API Service:
 
 ```yaml
 operator:
-  url: http://operator-api.example.com:8080 # the API Service of your operator
+  url: http://<operator>-api.<namespace>.svc.cluster.local:8080
 namespaces: [sessions]            # where the objects, their Secrets and the pools are
 secrets: [matrix-bot, chat-token] # the only Secrets the connector may read
 tools:

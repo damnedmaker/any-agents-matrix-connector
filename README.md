@@ -47,7 +47,7 @@ The full list is in [limits](docs/limits.md).
 
 ## Documentation
 
-- [The path](docs/README.md): from one room to a bridged messenger
+- [The path](docs/README.md): from one room to more tools for the agent
 - [Limits](docs/limits.md) and the [runbook](docs/runbook.md)
 - Reference: [objects](docs/reference/objects.md), [prompts](docs/reference/prompts.md), [tools](docs/reference/tools.md), [configuration](docs/reference/configuration.md)
 

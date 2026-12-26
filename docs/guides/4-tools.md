@@ -27,4 +27,4 @@ spec:
   egressRefs: [matrix-files]
 ```
 
-Apply both, then ask in the room for a file. The Agent needs a shell to run the command.
+Apply both. A session still living from step 1 does not get the rule, because egress is set when a run starts: delete that session first. Then ask in the room for a file. The Agent needs a shell to run the command.
