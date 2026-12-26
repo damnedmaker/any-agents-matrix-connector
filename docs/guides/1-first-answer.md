@@ -13,11 +13,11 @@ The blocks of this page need a cluster and a homeserver, so CI does not run them
 
 ## Install
 
-Save as `values.yaml`, with the API Service of your operator:
+Save as `values.yaml`, with the address of your operator's API Service:
 
 ```yaml
 operator:
-  url: http://aaso-any-agents-session-operator-api.any-agents-session-operator.svc.cluster.local:8080
+  url: http://operator-api.example.com:8080 # the API Service of your operator
 namespaces: [sessions]            # where the objects, their Secrets and the pools are
 secrets: [matrix-bot, chat-token] # the only Secrets the connector may read
 tools:
