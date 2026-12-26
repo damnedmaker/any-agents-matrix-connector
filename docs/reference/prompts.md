@@ -36,4 +36,4 @@ Each flag of the room is off by default. The filter changes a message only where
 
 With the built in templates text stands before the message, so a `/` in it changes nothing. The note appears where a template of yours starts with `{{ .text }}` or a name; a `/` that the template itself starts with stays.
 
-The `@` filter catches a word that holds `/`, starts with `~` or `.` or has a common file ending, and `@agent-name` and `@"name (agent)"` (lower case, as in Claude Code).
+The `@` filter catches a word that holds `/`, starts with `~` or `.` or has a common file ending, and `@agent-name` and `@"name (agent)"` (lower case, as in Claude Code). See [limits](../limits.md#what-protects-you-and-what-does-not).

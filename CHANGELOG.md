@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- New README, a numbered path under `docs/`, limits and reference pages; `check:hygiene` also checks links and the documentation rules.
+
 ## v0.6.0 - 2026-12-26
 
 Upgrade the CRD chart too: `AgentMatrixConnector` has the new field `owners`.
