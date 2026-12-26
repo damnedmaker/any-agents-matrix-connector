@@ -11,6 +11,28 @@ You need:
 
 The blocks of this page need a cluster and a homeserver, so CI does not run them.
 
+A message in the room goes to the connector, which hands it to the `SessionPool` of the room. The operator starts a session, and the agent answers with a tool of the connector.
+
+## The bot and the room
+
+Make a user for the bot on your homeserver, for example `@bot:example.com`, and log it in once for the connector. Write `login.json`:
+
+```json
+{"type": "m.login.password",
+ "identifier": {"type": "m.id.user", "user": "bot"},
+ "password": "<password of the bot>",
+ "device_id": "CONNECTOR"}
+```
+
+```shell
+curl -sS https://matrix.example.com/_matrix/client/v3/login -d @login.json
+rm login.json
+```
+
+The `access_token` of the answer is the token the connector needs. Do not log that device out: its token ends with it. A homeserver without password login gives tokens in its own way.
+
+Then, as yourself, make a room with encryption off (it cannot be switched off again), invite the bot, and note the room's internal id, which starts with `!`. Matrix clients show it in the room settings.
+
 ## Install
 
 Save as `values.yaml`, with the address of your operator's API Service:
@@ -93,7 +115,39 @@ kubectl apply -f first-room.yaml
 kubectl -n sessions get amc,amr
 ```
 
-When both show `Accepted: True`, write in the room. The agent answers there. If not, see the [runbook](../runbook.md).
+The last command shows, once the connector has read the objects and joined the room:
+
+![kubectl get of the connector and the room, both accepted, the connector connected](../images/step-1-objects.svg)
+
+```text
+$ kubectl -n sessions get amc,amr
+NAME                                      ACCEPTED   CONNECTED   AGE
+agentmatrixconnector.any-agents.io/chat   True       True        0s
+
+NAME                                  ACCEPTED   POOL   AGE
+agentmatrixroom.any-agents.io/first   True       chat   0s
+```
+
+Now write in the room. Messages sent before the room object was made do not reach the agent. The first answer takes as long as the operator needs to start a session.
+
+The connector logs nothing for a message that goes through. Its counters show it. In a second terminal run `kubectl -n matrix port-forward deploy/any-agents-matrix-connector 9090`, then:
+
+![Counters after one message: posted 1, ignored 1, one send that was ok](../images/step-1-counters.svg)
+
+```text
+$ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'
+amc_inbound_total{connector="sessions/chat",result="ignored"} 1
+amc_inbound_total{connector="sessions/chat",result="posted"} 1
+amc_sends_total{result="ok",tool="matrix_send"} 1
+```
+
+`posted` is your message handed to the pool, `matrix_send` the answer. `ignored` is that same answer coming back: the bot does not hear itself. Both pictures come from the connector run on a local test API server with a fake homeserver and a fake operator (`mise run capture`), so yours differ in ages and counts.
+
+No answer:
+
+- an object is not `Accepted` or not `Connected`: look up its [status reason](../runbook.md#status-reasons);
+- `posted` stays 0: the message is older than the room object, or was written in a room other than `roomID`;
+- `posted` counts but nothing is sent: look at the session in the operator. The agent answers only through the tools, so check the `AgentMcpServer` and its `sessionHeaders`.
 
 Before others are in that room, read the [limits](../limits.md): everyone in it talks to the agent.
 

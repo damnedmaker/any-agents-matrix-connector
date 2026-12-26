@@ -1,0 +1,138 @@
+//go:build capture
+
+// The pictures of the docs: the connector against an envtest API server and the fake homeserver and
+// operator, with the names of docs/guides/1-first-answer.md. Run with mise run capture.
+package app_test
+
+import (
+	"context"
+	"fmt"
+	"html"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/client-go/tools/clientcmd"
+	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
+
+	"github.com/szymonrychu/any-agents-matrix-connector/internal/app"
+	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
+	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
+	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix/fakesynapse"
+	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator/fakeoperator"
+)
+
+func TestCapture(t *testing.T) {
+	const ns, roomID = "sessions", "!abc:example.com"
+	c := crdtest.New(t)
+	c.Namespace = ns
+	if err := c.Client.Create(t.Context(), &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}}); err != nil {
+		t.Fatal(err)
+	}
+	op := fakeoperator.New(t)
+	op.AddPool(ns, "chat", "chat-token")
+	op.AddSession(ns, "s1", "uid-1", "chat", "matrix/first")
+	hs := fakesynapse.New(t)
+	hs.AddRoom(roomID, nil, map[string]string{bot: "Bot", alice: "Alice Example"})
+	con := connector(c, "chat", bot, hs.URL)
+	con.Spec.AccessTokenSecretRef.Name = "matrix-bot"
+	create(t, c, secret(c, "chat-token", "chat-token"), secret(c, "matrix-bot", hs.Token), con, room(c, "first", "chat", roomID))
+
+	tools, files, metrics := freeAddr(t), freeAddr(t), freeAddr(t)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan error, 1)
+	go func() {
+		done <- app.Run(ctx, config.Config{
+			ShutdownGrace: 5 * time.Second, OperatorURL: op.URL, Namespaces: []string{ns},
+			ToolsToken: "tools-token", FilesURL: "http://" + files,
+			ToolsAddr: tools, FilesAddr: files, MetricsAddr: metrics,
+		}, c.Config)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		if err := <-done; err != nil {
+			t.Error(err)
+		}
+	})
+	eventually(t, "readyz", func() bool { status, _ := get("http://" + metrics + "/readyz"); return status == http.StatusOK })
+
+	kubeconfig := writeKubeconfig(t, c)
+	kubectl := func() string {
+		cmd := exec.CommandContext(t.Context(), filepath.Join(os.Getenv("KUBEBUILDER_ASSETS"), "kubectl"), "-n", ns, "get", "amc,amr")
+		cmd.Env = []string{"HOME=" + t.TempDir(), "KUBECONFIG=" + kubeconfig}
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("kubectl: %v: %s", err, out)
+		}
+		return string(out)
+	}
+	var objects string
+	// One True for the room, two for the connector.
+	eventually(t, "the accepted objects", func() bool { objects = kubectl(); return strings.Count(objects, "True") == 3 })
+	picture(t, "step-1-objects.svg", "$ kubectl -n sessions get amc,amr\n"+objects)
+
+	say(hs, roomID, "hello")
+	eventually(t, "the message at the pool", func() bool { return posted(op, ns, "hello") })
+	session := connect(t, "http://"+tools+"/mcp", headers{
+		"Authorization": "Bearer tools-token", "X-Aaso-Namespace": ns,
+		"X-Aaso-Session": "s1", "X-Aaso-Session-Uid": "uid-1",
+	})
+	call(t, session, "matrix_send", map[string]any{"text": "Hello, Alice."})
+	var counted []string
+	eventually(t, "the counters", func() bool {
+		counted = nil
+		_, body := get("http://" + metrics + "/metrics")
+		for line := range strings.Lines(body) {
+			if strings.HasPrefix(line, "amc_inbound_total") || strings.HasPrefix(line, "amc_sends_total") {
+				counted = append(counted, line)
+			}
+		}
+		return len(counted) >= 2
+	})
+	picture(t, "step-1-counters.svg", "$ curl -s localhost:9090/metrics | grep -E '^amc_(inbound|sends)_total'\n"+strings.Join(counted, ""))
+}
+
+func writeKubeconfig(t *testing.T, c *crdtest.Cluster) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), "kubeconfig")
+	err := clientcmd.WriteToFile(clientcmdapi.Config{
+		Clusters:       map[string]*clientcmdapi.Cluster{"c": {Server: c.Config.Host, CertificateAuthorityData: c.Config.CAData}},
+		AuthInfos:      map[string]*clientcmdapi.AuthInfo{"u": {ClientCertificateData: c.Config.CertData, ClientKeyData: c.Config.KeyData}},
+		Contexts:       map[string]*clientcmdapi.Context{"c": {Cluster: "c", AuthInfo: "u"}},
+		CurrentContext: "c",
+	}, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+// picture draws the text of a terminal into docs/images/name and prints it for the block under it.
+func picture(t *testing.T, name, text string) {
+	t.Helper()
+	lines := strings.Split(strings.TrimRight(text, "\n"), "\n")
+	width := 0
+	for _, l := range lines {
+		width = max(width, len(l))
+	}
+	var b strings.Builder
+	w, h := width*9+32, len(lines)*20+24
+	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">`+"\n", w, h, w, h)
+	b.WriteString(`<rect width="100%" height="100%" rx="6" fill="#0a0f10"/>` + "\n")
+	b.WriteString(`<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" fill="#dde7e9">` + "\n")
+	for i, l := range lines {
+		// textLength keeps the columns and the width whatever monospace font the reader has.
+		fmt.Fprintf(&b, `<text x="16" y="%d" textLength="%d" xml:space="preserve">%s</text>`+"\n", i*20+28, len(l)*9, html.EscapeString(l))
+	}
+	b.WriteString("</g>\n</svg>\n")
+	if err := os.WriteFile(filepath.Join("..", "..", "docs", "images", name), []byte(b.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%s:\n%s", name, text)
+}

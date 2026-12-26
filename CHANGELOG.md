@@ -5,6 +5,7 @@
 ### Changed
 
 - New README, a numbered path under `docs/`, limits and reference pages; `check:hygiene` also checks links and the documentation rules.
+- Step 1 of the docs covers the bot account, the room and what to expect; new step 5 for a bridged messenger; `mise run capture` makes the pictures.
 
 ## v0.6.0 - 2026-12-26
 
