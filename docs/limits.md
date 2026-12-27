@@ -7,6 +7,7 @@ What the connector does not do, or does only partly.
 - Only rooms with an `AgentMatrixRoom` count. Encrypted rooms are not supported.
 - Without `allowedSenders` everyone in the room talks to the agent, strangers in a group too.
 - Messages of the bot, of its shape on a bridge, of the bridge itself and of senders not in `allowedSenders` are ignored. So are edits and deletions of a message already posted.
+- `m.notice` messages are not read, except the one a mautrix bridge sends in place of what it could not pass on, a file for example. The agent gets its text, marked as not passed on; the file itself does not arrive. With `trigger: Mention` such a notice normally wakes nobody, unless it replies to the bot; `matrix_history` shows it.
 - A message in a thread carries a fallback reply and is treated as a reply.
 - With `trigger: Mention`, a suffix that a bridge adds to a display name is part of the name (list `mentionWords` then), and a word next to a letter does not match, emoji words too.
 - A room that catches up after an outage reads at most 500 events back.
