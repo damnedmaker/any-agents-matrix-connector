@@ -56,6 +56,8 @@ func Sniff(data []byte) string {
 		return "video/mp4"
 	case bytes.HasPrefix(head, []byte("%PDF-")):
 		return "application/pdf"
+	case bytes.HasPrefix(head, []byte("PK\x03\x04")), bytes.HasPrefix(head, []byte("PK\x05\x06")):
+		return "application/zip"
 	case bytes.HasPrefix(head, []byte{0x1a, 0x45, 0xdf, 0xa3}):
 		return "video/webm"
 	case bytes.HasPrefix(head, []byte("OggS")):
@@ -82,6 +84,7 @@ var extensions = map[string]string{
 	"image/gif":                "gif",
 	"image/webp":               "webp",
 	"application/pdf":          "pdf",
+	"application/zip":          "zip",
 	"text/plain":               "txt",
 	"application/json":         "json",
 	"video/mp4":                "mp4",

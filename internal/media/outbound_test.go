@@ -15,6 +15,8 @@ func TestOutboundMime(t *testing.T) {
 		{[]byte("a,b\n"), "t.csv", "text/csv", "m.file"},
 		{[]byte("%PDF-1.7"), "d", "application/pdf", "m.file"},
 		{[]byte(strings.Repeat("a", 511) + "\xc5"), "notes.md", "text/markdown", "m.file"}, // cut inside a rune
+		{[]byte("PK\x03\x04\x00"), "r.docx", office + ".wordprocessingml.document", "m.file"},
+		{[]byte("PK\x03\x04\x00"), "noext", "application/octet-stream", "m.file"},
 		{[]byte("\x00\x01"), "x.png", "application/octet-stream", "m.file"},
 	} {
 		got := OutboundMime(tt.prefix, tt.name)

@@ -7,7 +7,7 @@ The MCP server is `/mcp` on the tools port and needs `Authorization: Bearer <tok
 | `matrix_send` | `text` (1 to 16000 characters), `replyTo` (event id, optional) | posted in parts above 4000 characters |
 | `matrix_send_file` | `name`; `text` (at most 2000 characters) and `replyTo` optional | answers with a command |
 | `matrix_react` | `eventId`, `key` (one emoji) | 1 to 16 code points, none ASCII |
-| `matrix_attachment` | `eventId` | pictures, PDF and text; download at most 25 MiB, delivered at most 5 MiB; a picture over 16 megapixels is also `too_large` |
+| `matrix_attachment` | `eventId` | pictures, PDF, zip (as it is, never unpacked) and text; download at most 25 MiB, delivered at most 5 MiB; a picture over 16 megapixels is also `too_large` |
 | `matrix_history` | `limit` (1 to 100, default 50), `before` (event id) | oldest first; texts cut at 4000 characters; senders not allowed are `withheld` |
 
 Per room: 20 calls of `matrix_send` and `matrix_react` together a minute, 60 message parts an hour, 10 attachments in 10 minutes. The same `matrix_send` again within 60 seconds posts nothing twice.

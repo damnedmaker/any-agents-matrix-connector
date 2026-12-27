@@ -37,7 +37,7 @@ func attachmentRefusal(reason string) *contract.ToolError {
 	case media.ReasonTooLarge:
 		return refusal("too_large", "the attachment is too large")
 	case media.ReasonUnsupportedType:
-		return refusal("unsupported_type", "only pictures, PDF and text can be fetched")
+		return refusal("unsupported_type", "only pictures, PDF, zip and text can be fetched")
 	}
 	return fileUnavailable()
 }
@@ -129,7 +129,7 @@ func inline(p media.Prepared) mcp.Content {
 	switch {
 	case strings.HasPrefix(p.Mime, "image/"):
 		return &mcp.ImageContent{Data: p.Data, MIMEType: p.Mime}
-	case p.Mime == "application/pdf":
+	case p.Mime == "application/pdf", p.Mime == "application/zip":
 		return &mcp.EmbeddedResource{Resource: &mcp.ResourceContents{URI: "attachment:file." + p.Ext, MIMEType: p.Mime, Blob: p.Data}}
 	}
 	return &mcp.TextContent{Text: string(p.Data)}

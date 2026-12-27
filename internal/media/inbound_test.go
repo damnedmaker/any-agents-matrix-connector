@@ -417,12 +417,23 @@ func TestInbound_PDFTextAndJSONPassAndAreCapped(t *testing.T) {
 	wantRefused(t, err, "too_large")
 }
 
+func TestInbound_ZipPassesUnchangedAndIsCapped(t *testing.T) {
+	zip := append([]byte("PK\x03\x04"), make([]byte, 100)...)
+	p := inbound(t, zip)
+	if !bytes.Equal(p.Data, zip) || p.Mime != "application/zip" || p.Ext != "zip" {
+		t.Fatalf("zip: %s %s", p.Mime, p.Ext)
+	}
+	l := testLimits()
+	l.InboundAttachMaxBytes = 50
+	_, err := PrepareInbound(zip, l)
+	wantRefused(t, err, "too_large")
+}
+
 func TestInbound_UnsupportedTypes(t *testing.T) {
 	for name, data := range map[string][]byte{
 		"video":  append(ftyp("isom"), make([]byte, 64)...),
 		"audio":  []byte("OggSrest"),
 		"binary": {0, 1, 2, 3},
-		"zip":    []byte("PK\x03\x04\x00\x00"),
 	} {
 		_, err := PrepareInbound(data, testLimits())
 		if err == nil {

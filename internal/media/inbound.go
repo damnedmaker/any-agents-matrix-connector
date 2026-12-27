@@ -50,7 +50,8 @@ func InboundReason(mime string, size int64, l Limits) string {
 }
 
 // PrepareInbound converts a file that a person sent into what an agent receives. The type comes
-// from the bytes. PDF, text and JSON pass as they are, capped at InboundAttachMaxBytes. A picture
+// from the bytes. PDF, zip, text and JSON pass as they are, capped at InboundAttachMaxBytes; a zip
+// is never unpacked. A picture
 // (JPEG, PNG, GIF, WebP, HEIC) has its size judged from the header against InboundImageMaxPixels
 // before it is decoded, is turned upright by its Exif orientation, scaled to InboundImageMaxEdge
 // and written again without metadata: a GIF as its first frame, a WebP as it is without metadata
@@ -68,7 +69,7 @@ func PrepareInbound(data []byte, l Limits) (p Prepared, err error) {
 	}
 	mime := Sniff(data)
 	switch mime {
-	case "application/pdf", "text/plain", "application/json":
+	case "application/pdf", "application/zip", "text/plain", "application/json":
 		if int64(len(data)) > l.InboundAttachMaxBytes {
 			return Prepared{}, refused(ReasonTooLarge)
 		}

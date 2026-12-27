@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"image"
 	"image/png"
+	"strings"
 	"testing"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -39,6 +40,13 @@ func TestAttachment(t *testing.T) {
 		pdf := []byte("%PDF-1.4\n%%EOF\n")
 		c, isResource := fetch(t, post(alice, "m.file", "pdf", pdf)).(*mcp.EmbeddedResource)
 		if !isResource || c.Resource.MIMEType != "application/pdf" || !bytes.Equal(c.Resource.Blob, pdf) {
+			t.Fatalf("%#v", c)
+		}
+	})
+	t.Run("zip", func(t *testing.T) {
+		zip := []byte("PK\x05\x06" + strings.Repeat("\x00", 18))
+		c, isResource := fetch(t, post(alice, "m.file", "zip", zip)).(*mcp.EmbeddedResource)
+		if !isResource || c.Resource.URI != "attachment:file.zip" || c.Resource.MIMEType != "application/zip" || !bytes.Equal(c.Resource.Blob, zip) {
 			t.Fatalf("%#v", c)
 		}
 	})
