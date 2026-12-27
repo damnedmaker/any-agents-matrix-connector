@@ -6,6 +6,7 @@ package app_test
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"html"
 	"net/http"
@@ -116,6 +117,65 @@ func TestCapture(t *testing.T) {
 		t.Fatalf("the message of Carol reached the pool:\n%s", shown)
 	}
 	picture(t, "step-2-counters.svg", shown)
+
+	// Step 3: with trigger Mention, a message without a mention word is ignored.
+	patch := func(o client.Object, body string) {
+		if err := c.Client.Patch(t.Context(), o, client.RawPatch("application/merge-patch+json", []byte(body))); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(2 * time.Second)
+	}
+	patch(first, `{"spec":{"trigger":"Mention","mentionWords":["robot","assistant"]}}`)
+	say(hs, roomID, "good morning")
+	say(hs, roomID, "robot, good morning")
+	eventually(t, "the mention at the pool", func() bool {
+		shown = counters()
+		return posted(op, ns, "robot, good morning") && strings.Contains(shown, `result="posted"} 2`) &&
+			strings.Contains(shown, `result="ignored"} 3`)
+	})
+	picture(t, "step-3-counters.svg", shown)
+
+	// Step 4: the agent asks for an upload address and sends a file through it.
+	var file struct{ Command string }
+	if err := json.Unmarshal([]byte(call(t, session, "matrix_send_file", map[string]any{"name": "report.txt"})), &file); err != nil {
+		t.Fatal(err)
+	}
+	words := strings.Fields(file.Command)
+	upload := filepath.Join(t.TempDir(), "report.txt")
+	if err := os.WriteFile(upload, []byte("Weekly report: nothing to report.\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	answer, err := exec.CommandContext(t.Context(), "curl", "-sS", "--fail-with-body", "-T", upload, words[len(words)-1]).CombinedOutput()
+	if err != nil {
+		t.Fatalf("curl: %v: %s", err, answer)
+	}
+	// The address carries a signature, so the picture names it instead.
+	picture(t, "step-4-upload.svg", "$ curl -sS --fail-with-body -T report.txt <the address the tool answered>\n"+
+		string(answer)+"$ curl -s localhost:9090/metrics | grep '^amc_sends_total'\n"+
+		grepPrefix(counters(), "amc_sends_total"))
+
+	// Step 5: the ids of a bridge. No bridge runs here: the fake homeserver sends as its users.
+	const bridgeRoom, bridgeBot, self, person = "!def:example.com", "@facebookbot:example.com",
+		"@facebook_1000:example.com", "@facebook_2000:example.com"
+	hs.AddRoom(bridgeRoom, nil, map[string]string{bot: "Bot", bridgeBot: "Bridge", self: "Bot (bridged)", person: "Bob Example"})
+	patch(con, `{"spec":{"bridge":{"botIDs":["`+bridgeBot+`"],"selfIDs":["`+self+`"]}}}`)
+	messenger := room(c, "messenger", "chat", bridgeRoom)
+	messenger.Spec.AllowedSenders = []string{person}
+	create(t, c, messenger)
+	eventually(t, "the accepted room", func() bool { objects = kubectl(); return strings.Count(objects, "True") == 4 })
+	time.Sleep(2 * time.Second)
+	picture(t, "step-5-objects.svg", "$ kubectl -n sessions get amc,amr\n"+objects)
+}
+
+// grepPrefix keeps the lines of text that start with prefix.
+func grepPrefix(text, prefix string) string {
+	var kept strings.Builder
+	for line := range strings.Lines(text) {
+		if strings.HasPrefix(line, prefix) {
+			kept.WriteString(line)
+		}
+	}
+	return kept.String()
 }
 
 func writeKubeconfig(t *testing.T, c *crdtest.Cluster) string {

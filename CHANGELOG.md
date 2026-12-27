@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: pictures for steps 3 to 5 of the numbered path and the docs index; the first guide pins wrapper 0.20.0.
+
 ## v0.7.1 - 2026-12-27
 
 No CRD change.

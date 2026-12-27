@@ -45,6 +45,20 @@ spec:
 
 Raise `maxSessions` of the pool to the number of rooms active at once. Apply, check that the room is `Accepted: True`, and write from the other messenger.
 
+Both rooms are accepted (taken on the local test setup, where a fake homeserver plays the bridge):
+
+![The connector and both rooms accepted, the second one for the messenger chat](../images/step-5-objects.svg)
+
+```text
+$ kubectl -n sessions get amc,amr
+NAME                                      ACCEPTED   CONNECTED   AGE
+agentmatrixconnector.any-agents.io/chat   True       True        7s
+
+NAME                                      ACCEPTED   POOL   AGE
+agentmatrixroom.any-agents.io/first       True       chat   7s
+agentmatrixroom.any-agents.io/messenger   True       chat   0s
+```
+
 `allowedSenders` and `owners` take the ids the bridge gives to people, not their names. Without `allowedSenders` everyone in the chat talks to the agent. In a group, set `trigger: Mention` with `mentionWords`: a bridge may add a suffix to a display name.
 
 The messenger may take smaller files than your homeserver: see [limits](../limits.md#operating-it). A full set of objects is in [the example](../examples/messenger.yaml).

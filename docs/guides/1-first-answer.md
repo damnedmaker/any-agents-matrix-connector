@@ -92,7 +92,7 @@ metadata: {name: chat, namespace: sessions}
 spec:
   authRef: claude
   harness:
-    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.18.0
+    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.20.0
   mcpServerRefs: [{name: matrix}]
 ---
 apiVersion: any-agents.io/v1alpha1
