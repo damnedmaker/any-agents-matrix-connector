@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.1 - 2026-12-27
+
+No CRD change.
+
+### Fixed
+
+- A notice by which a mautrix bridge says that it could not pass something on (`m.notice` with `fi.mau.unsupported`, for example a file that is too large) reaches the agent and the history as a marked text message. Other notices stay unread.
+
 ## v0.7.0 - 2026-12-27
 
 No CRD change.

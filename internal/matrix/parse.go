@@ -169,6 +169,10 @@ func ParseMessage(raw json.RawMessage) (contract.Message, error) {
 			return m, ErrUnsupported
 		}
 		m.Media = media
+	case msgtype == "m.notice" && e.Content["fi.mau.unsupported"] == true:
+		// mautrix bridges send this in place of what they could not bridge, a file among it.
+		// Other notices are of bots and stay unread.
+		body = "[the bridge did not pass on a file or other content] " + body
 	case msgtype != "m.text" && msgtype != "m.emote":
 		return m, ErrUnsupported
 	}

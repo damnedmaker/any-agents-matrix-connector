@@ -65,11 +65,19 @@ func TestParseMessage_Unsupported(t *testing.T) {
 		"encrypted file": {"msgtype": "m.file", "body": "a", "file": map[string]any{"url": "mxc://example.com/x"}},
 		"location":       {"msgtype": "m.location", "body": "here", "geo_uri": "geo:1,2"},
 		"notice":         {"msgtype": "m.notice", "body": "bot says"},
+		"flag not true":  {"msgtype": "m.notice", "body": "bot says", "fi.mau.unsupported": "true"},
 	} {
 		m, err := ParseMessage(ev(t, msgEvent(content)))
 		if !errors.Is(err, ErrUnsupported) || m.EventID != "$e" || m.Sender != alice || len(m.Raw) == 0 {
 			t.Errorf("%s: %+v, %v", name, m, err)
 		}
+	}
+}
+
+func TestParseMessage_BridgeNoticeOfWhatItCouldNotPassOn(t *testing.T) {
+	m, err := ParseMessage(ev(t, msgEvent(map[string]any{"msgtype": "m.notice", "body": "Too large attachment", "fi.mau.unsupported": true})))
+	if err != nil || m.Body != "[the bridge did not pass on a file or other content] Too large attachment" || m.Media != nil {
+		t.Errorf("%+v, %v", m, err)
 	}
 }
 
