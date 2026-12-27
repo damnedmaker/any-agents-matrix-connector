@@ -21,6 +21,8 @@ func TestSniff(t *testing.T) {
 		{"mif1", ftyp("mif1"), "image/heic"},
 		{"msf1", ftyp("msf1"), "image/heic"},
 		{"pdf", []byte("%PDF-1.7\n"), "application/pdf"},
+		{"zip", []byte("PK\x03\x04\x14\x00"), "application/zip"},
+		{"empty zip", []byte("PK\x05\x06\x00\x00"), "application/zip"},
 		{"mp4", ftyp("isom"), "video/mp4"},
 		{"m4a", ftyp("M4A "), "audio/mp4"},
 		{"mov", ftyp("qt  "), "video/quicktime"},

@@ -32,6 +32,9 @@ var extensionMimes = map[string]string{
 // video or audio one: an extension does not make a file media.
 func OutboundMime(prefix []byte, name string) string {
 	m := Sniff(wholeRunes(prefix))
+	if m == "application/zip" { // docx, xlsx, jar and others are zips: the extension says which
+		m = "application/octet-stream"
+	}
 	if m != "application/octet-stream" && m != "text/plain" {
 		return m
 	}

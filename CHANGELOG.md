@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.7.0 - 2026-12-27
+
+No CRD change.
+
+### Added
+
+- `matrix_attachment` hands out zip files as they are, never unpacked, at most 5 MiB. Office documents and other zip based files are zips too. What agents send is typed as before.
 
 ### Changed
 
