@@ -29,7 +29,7 @@ spec:
 
 Apply both. A session still living from step 1 does not get the rule, because egress is set when a run starts: delete that session first. Then ask in the room for a file. The Agent needs a shell to run the command.
 
-The command the tool answers prints nothing when the file is in the room, and the sends counter of the connector shows it (taken on the local test setup):
+The command the tool answers prints the id of the event when the file is in the room, and the sends counter of the connector counts the file (taken on the local test setup):
 
 ![Upload of a file through the address the tool answered, then the counter of files sent](../images/step-4-upload.svg)
 
