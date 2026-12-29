@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- ci: checkouts that push nothing no longer keep the repository token on disk.
+
 ## v0.7.2 - 2026-12-29
 
 No CRD change.
