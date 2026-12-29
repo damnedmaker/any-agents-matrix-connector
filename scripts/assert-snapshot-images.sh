@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Usage: docker image ls --format '{{.Repository}}:{{.Tag}}' | scripts/assert-snapshot-images.sh VERSION
 # Asserts the snapshot built without a Docker Hub namespace or floating tags (all platforms)
-# produced ghcr.io/szymonrychu/any-agents-matrix-connector:VERSION-<arch> for every dockers_v2 platform and no other any-agents-matrix-connector image.
+# produced ghcr.io/damnedmaker/any-agents-matrix-connector:VERSION-<arch> for every dockers_v2 platform and no other any-agents-matrix-connector image.
 set -euo pipefail
 version=${1:?usage: assert-snapshot-images.sh VERSION}
-want=ghcr.io/szymonrychu/any-agents-matrix-connector
+want=ghcr.io/damnedmaker/any-agents-matrix-connector
 fail=0
 refs=$(cat)
 

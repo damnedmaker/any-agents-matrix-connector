@@ -70,7 +70,7 @@ jobs:
         run: |
           for arch in amd64 arm64; do
             n=0
-            for ref in $(docker image ls --format '{{.Repository}}:{{.Tag}}' ghcr.io/szymonrychu/any-agents-matrix-connector); do
+            for ref in $(docker image ls --format '{{.Repository}}:{{.Tag}}' ghcr.io/damnedmaker/any-agents-matrix-connector); do
               [ "$(docker image inspect --format '{{.Architecture}}' "$ref")" = "$arch" ] && n=$((n+1))
             done
             [ "$n" -gt 0 ] || { echo "no $arch image" >&2; exit 1; }
@@ -78,7 +78,7 @@ jobs:
       - name: Container smoke test
         run: |
           version=$(jq -r .version dist/metadata.json)
-          mise run smoke:image "ghcr.io/szymonrychu/any-agents-matrix-connector:${version}-amd64"
+          mise run smoke:image "ghcr.io/damnedmaker/any-agents-matrix-connector:${version}-amd64"
       # The release config relies on goreleaser dropping empty tags entries: no
       # floating tags must still succeed and must not render them.
       - name: Snapshot without floating tags

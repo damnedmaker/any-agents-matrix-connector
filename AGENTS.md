@@ -57,4 +57,4 @@ Build with `CGO_ENABLED=0`. Tests, vet and release builds use the build tag `nod
 
 ## Releases
 
-A push to main that passes `ci` makes `tag.yml` tag the newest `## vX.Y.Z - date` section of `CHANGELOG.md` if that tag does not exist, and start `release.yml`, which publishes linux zips, SBOMs and the image to `ghcr.io/szymonrychu/any-agents-matrix-connector` and both charts to `oci://ghcr.io/szymonrychu/charts`. To release, move the `## Unreleased` entries into a new `## vX.Y.Z - date` section.
+A push to main that passes `ci` makes `tag.yml` tag the newest `## vX.Y.Z - date` section of `CHANGELOG.md` if that tag does not exist, and start `release.yml`, which publishes linux zips, SBOMs and the image to `ghcr.io/damnedmaker/any-agents-matrix-connector` and both charts to `oci://ghcr.io/damnedmaker/charts`. To release, move the `## Unreleased` entries into a new `## vX.Y.Z - date` section.

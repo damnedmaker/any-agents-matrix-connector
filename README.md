@@ -4,7 +4,7 @@ Talk to your coding agents from a chat room.
 
 ## Why
 
-An agent session on a cluster is reached through an HTTP API, not where people talk. This connector turns a Matrix room into the way in: a message in the room becomes a message for a `SessionPool` of [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator), and the agent answers in that room with a tool. It is one Go process with no database: the messages and its place in them are in Matrix, the queue is in the operator, the settings are custom resources.
+An agent session on a cluster is reached through an HTTP API, not where people talk. This connector turns a Matrix room into the way in: a message in the room becomes a message for a `SessionPool` of [any-agents-session-operator](https://github.com/damnedmaker/any-agents-session-operator), and the agent answers in that room with a tool. It is one Go process with no database: the messages and its place in them are in Matrix, the queue is in the operator, the settings are custom resources.
 
 ```mermaid
 flowchart LR
@@ -55,11 +55,11 @@ The full list is in [limits](docs/limits.md).
 
 ## Other any projects
 
-- [any-agents-session-operator](https://github.com/szymonrychu/any-agents-session-operator): Claude Code sessions as Kubernetes objects
-- [any-sdd](https://github.com/szymonrychu/any-sdd): specs, decisions and tasks of your agents
-- [any-rag](https://github.com/szymonrychu/any-rag): shared document search for agents
-- [any-secrets](https://github.com/szymonrychu/any-secrets): agents put passwords into encrypted files without seeing them
-- [any-skills](https://github.com/szymonrychu/any-skills): serves skills to agents over MCP
+- [any-agents-session-operator](https://github.com/damnedmaker/any-agents-session-operator): Claude Code sessions as Kubernetes objects
+- [any-sdd](https://github.com/damnedmaker/any-sdd): specs, decisions and tasks of your agents
+- [any-rag](https://github.com/damnedmaker/any-rag): shared document search for agents
+- [any-secrets](https://github.com/damnedmaker/any-secrets): agents put passwords into encrypted files without seeing them
+- [any-skills](https://github.com/damnedmaker/any-skills): serves skills to agents over MCP
 
 ## Development
 

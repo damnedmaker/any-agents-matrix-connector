@@ -51,8 +51,8 @@ tools:
 Install the CRD chart first, then the connector:
 
 ```shell
-helm upgrade --install any-agents-matrix-connector-crds oci://ghcr.io/szymonrychu/charts/any-agents-matrix-connector-crds --version 0.7.1 -n matrix --create-namespace
-helm upgrade --install any-agents-matrix-connector oci://ghcr.io/szymonrychu/charts/any-agents-matrix-connector --version 0.7.1 -n matrix -f values.yaml
+helm upgrade --install any-agents-matrix-connector-crds oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector-crds --version 0.7.2 -n matrix --create-namespace
+helm upgrade --install any-agents-matrix-connector oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector --version 0.7.2 -n matrix -f values.yaml
 ```
 
 ## The objects
@@ -92,7 +92,7 @@ metadata: {name: chat, namespace: sessions}
 spec:
   authRef: claude
   harness:
-    image: ghcr.io/szymonrychu/any-agents-session-wrapper:0.21.0
+    image: ghcr.io/damnedmaker/any-agents-session-wrapper:0.24.1
   mcpServerRefs: [{name: matrix}]
 ---
 apiVersion: any-agents.io/v1alpha1
