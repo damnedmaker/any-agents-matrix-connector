@@ -22,7 +22,7 @@ What the connector does not do, or does only partly.
 
 - The command filters act on what Claude Code is known to act on. With `enableAtCommands` off, a bare file name such as `@Makefile`, a directory without `/`, a file with another ending or an MCP resource without `://` is still attached.
 - With `enableExclCommands` off, `!` is not checked. Only the fixed text that a template puts in front keeps it from running, so a template of your own must not start with `{{ .text }}` or another field a stranger can write.
-- `/files/<token>` needs no login: who has an upload address can post one file into that room for 10 minutes. The address appears in the history of the run, which is open to whoever reaches the API of the operator. A restart of the connector ends the open addresses.
+- `/files/<token>` needs no login: who has an upload address can post one file into that room for 10 minutes. The address appears in the history of the run, which the operator opens to its admin token, to the token of the pool and to a login of its MCP server for data. A restart of the connector ends the open addresses.
 - Pictures the agent sends keep their metadata, GPS position too.
 - `sessionHeaders: true` tells that server the names of your sessions. Set it only for servers that need it.
 
