@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.7.2 - 2026-12-29
 
-- Docs: pictures for steps 3 to 5 of the numbered path and the docs index; the first guide pins wrapper 0.21.0 and chart 0.7.1.
+No CRD change.
+
+- Images and charts are published to `ghcr.io/damnedmaker/any-agents-matrix-connector` and `oci://ghcr.io/damnedmaker/charts`.
+- Docs: pictures for steps 3 to 5 of the numbered path and the docs index; the first guide pins wrapper 0.24.1 and chart 0.7.2.
 
 ## v0.7.1 - 2026-12-27
 
