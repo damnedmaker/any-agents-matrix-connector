@@ -9,9 +9,9 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/api/v1alpha1"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
+	"github.com/damnedmaker/any-agents-matrix-connector/api/v1alpha1"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/crdtest"
 )
 
 func stored(t *testing.T, c *crdtest.Cluster, name string) v1alpha1.AgentMatrixRoomStatus {

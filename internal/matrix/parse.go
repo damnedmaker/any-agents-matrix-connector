@@ -9,7 +9,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 // What ParseMessage says besides a message. The Message of ErrRedacted and ErrUnsupported has

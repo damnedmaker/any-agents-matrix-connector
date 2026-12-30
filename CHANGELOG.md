@@ -3,6 +3,7 @@
 ## Unreleased
 
 - ci: checkouts that push nothing no longer keep the repository token on disk.
+- Go module path is now `github.com/damnedmaker/any-agents-matrix-connector`; `go install` with the new path works from the next release on.
 
 ## v0.7.2 - 2026-12-29
 

@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/prompt"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/crdtest"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/prompt"
 )
 
 func TestObjectsBecomeRooms(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/errkind"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/errkind"
 )
 
 const (

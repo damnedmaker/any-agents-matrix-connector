@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/metrics"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/metrics"
 )
 
 var _ contract.Metrics = (*metrics.Metrics)(nil)

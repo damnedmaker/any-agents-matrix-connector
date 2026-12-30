@@ -21,12 +21,12 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/api/v1alpha1"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/app"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix/fakesynapse"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator/fakeoperator"
+	"github.com/damnedmaker/any-agents-matrix-connector/api/v1alpha1"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/app"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/crdtest"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix/fakesynapse"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator/fakeoperator"
 )
 
 const (

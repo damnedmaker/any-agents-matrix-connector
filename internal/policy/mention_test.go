@@ -3,8 +3,8 @@ package policy_test
 import (
 	"testing"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	. "github.com/szymonrychu/any-agents-matrix-connector/internal/policy"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	. "github.com/damnedmaker/any-agents-matrix-connector/internal/policy"
 )
 
 var selfIDs = []string{"@me:hs.test", "@me-ghost:hs.test"}

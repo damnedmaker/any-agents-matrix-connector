@@ -6,8 +6,8 @@ import (
 	"github.com/spf13/cobra"
 	"k8s.io/client-go/rest"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/app"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/app"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
 )
 
 func newServeCmd() *cobra.Command {

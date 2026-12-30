@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix"
 )
 
 type sentIDs struct {

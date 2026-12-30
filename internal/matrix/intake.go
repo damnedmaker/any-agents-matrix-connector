@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/errkind"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/policy"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/prompt"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/errkind"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/policy"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/prompt"
 )
 
 // What became of a message, as Metrics counts it.

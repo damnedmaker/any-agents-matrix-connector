@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/text/cases"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 // matrixTo is the start of a link to a person.

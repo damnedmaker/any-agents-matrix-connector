@@ -12,9 +12,9 @@ import (
 	"text/template"
 	"unicode"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/policy"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/safetext"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/policy"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/safetext"
 )
 
 // The templates used when neither the room nor the connector has its own.

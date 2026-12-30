@@ -23,11 +23,11 @@ import (
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/app"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix/fakesynapse"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator/fakeoperator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/app"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/crdtest"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix/fakesynapse"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator/fakeoperator"
 )
 
 func TestCapture(t *testing.T) {

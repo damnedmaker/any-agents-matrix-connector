@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/cli"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/version"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/cli"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/version"
 )
 
 // run executes the command tree as main does and returns stdout, stderr and the exit code.

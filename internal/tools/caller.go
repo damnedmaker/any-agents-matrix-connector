@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 // The headers the gateway adds with sessionHeaders; they count only behind the token.
