@@ -25,7 +25,7 @@ Short name `amr`. One room, whose messages go to one pool. The name has at most 
 |---|---|
 | `connectorRef` | required; a connector of the same namespace |
 | `roomID` | required; starts with `!`, cannot be changed |
-| `poolRef` | required; a `SessionPool` of the same namespace |
+| `poolRef` | required; a `SessionPool` of the same namespace with `matrix` in its `spec.triggerKinds` |
 | `trigger` | `All` (default) or `Mention` |
 | `mentionWords` | with `Mention` only: at most 10 words of 1 to 64 characters; unset, the display names of the bot |
 | `allowedSenders` | the only users heard, at least one; unset, everyone |

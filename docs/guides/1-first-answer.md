@@ -6,7 +6,7 @@ New here: a connector, a room and the one tool server the agent answers through.
 
 You need:
 
-- any-agents-session-operator installed, with its `AgentAuth` named `claude` in the namespace `sessions`, as in its quickstart. In its values, list `matrix` in `serviceNamespaces`; with its `networkPolicy.enabled`, also admit the connector's pods (label `app.kubernetes.io/name: any-agents-matrix-connector`) in `networkPolicy.apiIngressFrom`.
+- any-agents-session-operator 0.26.0 or newer installed, with its `AgentAuth` named `claude` in the namespace `sessions`, as in its quickstart. In its values, list `matrix` in `serviceNamespaces`; with its `networkPolicy.enabled`, also admit the connector's pods (label `app.kubernetes.io/name: any-agents-matrix-connector`) in `networkPolicy.apiIngressFrom`.
 - A Matrix account for the bot, its access token, and a room without encryption that the bot is invited to (it joins by itself).
 
 The blocks of this page need a cluster and a homeserver, so CI does not run them.
@@ -101,6 +101,7 @@ metadata: {name: chat, namespace: sessions}
 spec:
   agentRef: chat
   maxSessions: 1
+  triggerKinds: [matrix] # without it the operator refuses every message of the connector
 ```
 
 ## First answer
