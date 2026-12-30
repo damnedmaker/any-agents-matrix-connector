@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
 )
 
 func TestLoadReportsEveryProblemAtOnce(t *testing.T) {

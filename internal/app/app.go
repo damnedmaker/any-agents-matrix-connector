@@ -14,13 +14,13 @@ import (
 
 	"k8s.io/client-go/rest"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/files"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/health"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/metrics"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/objects"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/tools"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/files"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/health"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/metrics"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/objects"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/tools"
 )
 
 const (

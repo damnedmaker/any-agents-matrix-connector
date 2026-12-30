@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 var (

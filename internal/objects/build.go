@@ -8,11 +8,11 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/api/v1alpha1"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/policy"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/prompt"
+	"github.com/damnedmaker/any-agents-matrix-connector/api/v1alpha1"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/policy"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/prompt"
 )
 
 // The reasons of Accepted that the build finds.

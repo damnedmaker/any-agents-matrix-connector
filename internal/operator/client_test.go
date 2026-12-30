@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator/fakeoperator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator/fakeoperator"
 )
 
 var message = contract.PoolMessage{

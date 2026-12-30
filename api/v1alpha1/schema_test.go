@@ -12,8 +12,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/api/v1alpha1"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/crdtest"
+	"github.com/damnedmaker/any-agents-matrix-connector/api/v1alpha1"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/crdtest"
 )
 
 func TestMain(m *testing.M) { os.Exit(crdtest.Run(m)) }

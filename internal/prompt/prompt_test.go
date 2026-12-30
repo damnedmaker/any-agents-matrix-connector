@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/prompt"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/prompt"
 )
 
 func fill(t *testing.T, start, followup, text string) (string, string) {

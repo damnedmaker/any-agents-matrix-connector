@@ -13,7 +13,7 @@ import (
 
 	"go.mau.fi/util/retryafter"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 var _ contract.Operator = (*Client)(nil)

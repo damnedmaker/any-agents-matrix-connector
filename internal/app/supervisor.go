@@ -9,11 +9,11 @@ import (
 
 	"k8s.io/apimachinery/pkg/types"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/errkind"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/metrics"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/objects"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/errkind"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/metrics"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/objects"
 )
 
 // restartAfter is the wait before a loop that ended by itself starts again.

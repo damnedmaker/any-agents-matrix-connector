@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 // Of names an error for the log without its text, which can hold message text, addresses, names

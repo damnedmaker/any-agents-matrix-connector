@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract/contracttest"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/errkind"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix/fakesynapse"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/operator/fakeoperator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract/contracttest"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/errkind"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix/fakesynapse"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/operator/fakeoperator"
 )
 
 const (

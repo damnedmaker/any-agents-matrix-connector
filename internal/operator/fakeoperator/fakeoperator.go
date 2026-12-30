@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
 )
 
 var validID = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,128}$`)

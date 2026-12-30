@@ -15,12 +15,12 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/config"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/contract/contracttest"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/matrix/fakesynapse"
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/metrics"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/config"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/contract/contracttest"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/matrix/fakesynapse"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/metrics"
 )
 
 const (

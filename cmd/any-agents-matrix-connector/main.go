@@ -8,7 +8,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/cli"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/cli"
 )
 
 func main() {

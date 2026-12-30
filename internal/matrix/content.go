@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/szymonrychu/any-agents-matrix-connector/internal/media"
+	"github.com/damnedmaker/any-agents-matrix-connector/internal/media"
 )
 
 // The event contents, exactly as they were proven through the bridge.
