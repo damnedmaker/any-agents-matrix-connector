@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: the `SessionPool` of a room needs `spec.triggerKinds: [matrix]`.
+
 ## v0.8.0 - 2026-12-30
 
 No CRD change.

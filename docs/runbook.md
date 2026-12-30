@@ -52,7 +52,7 @@ When the pool answers again, the room catches up with what came after the last m
 
 While the operator cannot be reached, no room is held: the messages wait and the log says `operator unavailable`. Check `operator.url` and that the operator admits the connector (`networkPolicy.apiIngressFrom` of the operator).
 
-A message the operator will never take is logged as `message refused, passed over` and counted `refused`. It is not sent again.
+A message the operator will never take is logged as `message refused, passed over` and counted `refused`. It is not sent again. If every message ends like this, check that `spec.triggerKinds` of the `SessionPool` lists `matrix`.
 
 ## Rooms that cannot be read
 

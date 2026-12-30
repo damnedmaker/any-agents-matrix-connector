@@ -31,7 +31,7 @@ metadata:
 spec:
   connectorRef: messenger
   roomID: "!abc:example.com"
-  poolRef: chat # a SessionPool of this namespace
+  poolRef: chat # a SessionPool of this namespace, with triggerKinds: [matrix]
   trigger: All # Mention: only when the bot is named
   allowedSenders: ["@facebook_2000:example.com"] # without it: everyone in the room
 ---
