@@ -94,7 +94,7 @@ jobs:
           TAG_MINOR: "false"
         run: |
           docker image ls --format '{{.Repository}}:{{.Tag}}' | grep '/any-agents-matrix-connector:' | xargs -r docker image rm -f
-          goreleaser release --snapshot --clean --skip=publish
+          goreleaser release --snapshot --clean --skip=publish,sign
           version=$(jq -r .version dist/metadata.json)
           docker image ls --format '{{.Repository}}:{{.Tag}}' | scripts/assert-snapshot-images.sh "$version"
 

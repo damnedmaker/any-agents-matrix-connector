@@ -11,7 +11,7 @@ bad() { echo "hygiene: $*" >&2; fail=1; }
 # Hosts in tracked text files. github.com and the registries are limited to the
 # owner paths this project uses; Go module paths in .go, go.mod and go.sum are
 # covered by `go list -m all` below and the licenses job.
-public='www.apache.org|www\.w3\.org|docs\.mau\.fi|json-schema.org|matrix.to|pkg\.go\.dev|git\.k8s\.io|([A-Za-z0-9-]+\.)+matrix\.svc\.cluster\.local'
+public='www.apache.org|www\.w3\.org|docs\.mau\.fi|json-schema.org|matrix.to|pkg\.go\.dev|git\.k8s\.io|([A-Za-z0-9-]+\.)+matrix\.svc\.cluster\.local|token\.actions\.githubusercontent\.com'
 # The README lists the other any projects, one line each, so every public one may be linked, the two
 # without an image or chart of ours (any-skills, any-secrets) too. Links only: the module check holds.
 siblings='any-agents-session-operator|any-sdd|any-rag|any-secrets|any-skills'

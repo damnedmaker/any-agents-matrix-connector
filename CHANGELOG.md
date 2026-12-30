@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.8.0 - 2026-12-30
 
+No CRD change.
+
+- The image, both Helm charts and `checksums.txt` are signed with cosign (keyless); the README says how to check them. The first guide pins chart 0.8.0.
 - ci: checkouts that push nothing no longer keep the repository token on disk.
-- Go module path is now `github.com/damnedmaker/any-agents-matrix-connector`; `go install` with the new path works from the next release on.
+- Go module path is now `github.com/damnedmaker/any-agents-matrix-connector`; `go install` with the new path works from this release on.
 
 ## v0.7.2 - 2026-12-29
 
