@@ -51,8 +51,8 @@ tools:
 Install the CRD chart first, then the connector:
 
 ```shell
-helm upgrade --install any-agents-matrix-connector-crds oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector-crds --version 0.7.2 -n matrix --create-namespace
-helm upgrade --install any-agents-matrix-connector oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector --version 0.7.2 -n matrix -f values.yaml
+helm upgrade --install any-agents-matrix-connector-crds oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector-crds --version 0.8.0 -n matrix --create-namespace
+helm upgrade --install any-agents-matrix-connector oci://ghcr.io/damnedmaker/charts/any-agents-matrix-connector --version 0.8.0 -n matrix -f values.yaml
 ```
 
 ## The objects
