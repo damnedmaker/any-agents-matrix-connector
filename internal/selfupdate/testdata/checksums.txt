@@ -1,0 +1,4 @@
+893c92aa1d1cc7697a3fcba612665ac2fe4012aec2272a6f033e817052f82e1a  any-agents-matrix-connector_0.8.0_linux_amd64.zip
+48b1b46f6edb0285c08707a7f37c8e0535b6deadfc5686b2f03d6c535f2cdc29  any-agents-matrix-connector_0.8.0_linux_amd64.zip.sbom.json
+03c1aa4b2e9e77ce49350bf630d764fe10b7321855b4d78189aa6bd94cc13478  any-agents-matrix-connector_0.8.0_linux_arm64.zip
+3b860c6f299aafec15c196890ad36ecaebcd3bc6a22ea508cf4dc0181fca6bfa  any-agents-matrix-connector_0.8.0_linux_arm64.zip.sbom.json

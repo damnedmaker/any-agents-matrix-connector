@@ -55,9 +55,10 @@ run = "golangci-lint fmt ./..."
 [tasks.licenses]
 description = "Fail when a dependency has a license outside the allowlist"
 env = { GOFLAGS = "-tags=nodynamic" }
-# github.com/segmentio/asm (through the MCP SDK) is MIT-0, "MIT No Attribution", which go-licenses
-# does not classify; it asks less than MIT.
-run = "go-licenses check ./cmd/... --allowed_licenses=Apache-2.0,BSD-2-Clause,BSD-3-Clause,MIT,ISC,MPL-2.0 --ignore github.com/segmentio/asm"
+# go-licenses does not detect the license files of the ignored modules: segmentio/asm (through the
+# MCP SDK) is MIT-0, "MIT No Attribution", which asks less than MIT, the others carry the short
+# Apache-2.0 notice. scripts/gen-notices.sh copies them by name.
+run = "go-licenses check ./cmd/... --allowed_licenses=Apache-2.0,BSD-2-Clause,BSD-3-Clause,MIT,ISC,MPL-2.0 --ignore github.com/segmentio/asm --ignore github.com/cyberphone/json-canonicalization --ignore github.com/in-toto/attestation --ignore github.com/in-toto/in-toto-golang"
 
 [tasks."check:chart"]
 description = "Lint and render the chart; release.yml publishes both charts with the release version"
