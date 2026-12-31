@@ -15,8 +15,9 @@ public='www.apache.org|www\.w3\.org|docs\.mau\.fi|json-schema.org|matrix.to|pkg\
 # The README lists the other any projects, one line each, so every public one may be linked, the two
 # without an image or chart of ours (any-skills, any-secrets) too. Links only: the module check holds.
 siblings='any-agents-session-operator|any-sdd|any-rag|any-secrets|any-skills'
-allowed_paths='github\.com/((damnedmaker|szymonrychu)/(any-agents-matrix-connector|'"$siblings"')|gitleaks/gitleaks|google/go-licenses)|github\.com/segmentio/asm$|ghcr\.io/damnedmaker/(any-agents-matrix-connector|any-agents-session-operator|any-agents-session-wrapper|any-sdd|any-rag|charts)|docker\.io/example/|gcr\.io/distroless/'
-scan() { git ls-files -z -- . ':!*_test.go' "$@" | xargs -0 grep -IhoE "$pat" | sort -u; }
+allowed_paths='github\.com/((damnedmaker|szymonrychu)/(any-agents-matrix-connector|'"$siblings"')|gitleaks/gitleaks|google/go-licenses)|github\.com/(segmentio/asm|cyberphone/json-canonicalization|in-toto/(attestation|in-toto-golang))$|ghcr\.io/damnedmaker/(any-agents-matrix-connector|any-agents-session-operator|any-agents-session-wrapper|any-sdd|any-rag|charts)|docker\.io/example/|gcr\.io/distroless/'
+# The selfupdate test data is a real signature with its trust root.
+scan() { git ls-files -z -- . ':!*_test.go' ':!internal/selfupdate/testdata/*' "$@" | xargs -0 grep -IhoE "$pat" | sort -u; }
 host_of() { sed -E 's#^https?://##; s#[/?\#].*##; s#.*@##; s#[^A-Za-z0-9.-].*##'; }
 pat='https?://[^][[:space:]"'"'"'<>()`]+'
 for h in $(scan | host_of | sort -u); do

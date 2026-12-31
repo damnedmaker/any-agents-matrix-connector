@@ -18,6 +18,7 @@ All packages are under `internal/` except `cmd/` and `api/`.
 - `internal/prompt`: the prompt templates
 - `internal/tools`: the MCP server and the tools; `internal/files`: `matrix_send_file` and the upload address
 - `internal/media`, `internal/chunks`, `internal/safetext`: files and texts from strangers
+- `internal/selfupdate`: finds, verifies (Sigstore) and installs a release; nothing of the connector in it, the other any-* tools carry a copy
 - `internal/policy`: whether a message names the bot
 - `internal/metrics`, `internal/errkind`, `internal/health`, `internal/version`: metrics, error kinds for logs, `/healthz` and `/readyz`, build info injected via ldflags
 - `internal/crdtest`: envtest with the CRDs; `internal/chartrbac`: what the Role of the chart allows
