@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## v0.9.0 - 2026-12-31
 
+No CRD change.
+
+- `any-agents-matrix-connector self-update` replaces the binary with the newest release, or the one of `--version`, after checking the Sigstore signature and the checksum; `--check` only prints the versions. It refuses in a container, and for `go install` and development builds. [Update](docs/runbook.md#update-the-binary)
+- Release and `go install` binaries look for a newer release on GitHub at most once a day and print one line on stderr. `UPDATE_NOTICE=false` turns it off. The pod of the chart does not look: it has no writable cache directory.
+- The first guide pins chart 0.9.0.
 - Docs: the `SessionPool` of a room needs `spec.triggerKinds: [matrix]`.
 
 ## v0.8.0 - 2026-12-30
