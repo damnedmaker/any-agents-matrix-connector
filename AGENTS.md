@@ -9,7 +9,7 @@ All packages are under `internal/` except `cmd/` and `api/`.
 - `api/v1alpha1`: the CRD types `AgentMatrixConnector` and `AgentMatrixRoom`
 - `cmd/any-agents-matrix-connector`: main
 - `internal/app`: runs the process: one sync loop per connector object, the tools, uploads and metrics ports
-- `internal/cli`: cobra commands `serve`, `version`; `cli.Root()` builds the tree
+- `internal/cli`: cobra commands `serve`, `version`, `self-update`; `cli.Root()` builds the tree
 - `internal/config`: all settings
 - `internal/contract`: types and interfaces shared by the parts; what one part calls of another goes through this. `tools` also uses `matrix` for events and ids, and `files` uses `tools`, `matrix` and `media`. `contracttest` holds fakes
 - `internal/objects`: the cache of the two CRDs, Secrets and status
@@ -59,3 +59,5 @@ Build with `CGO_ENABLED=0`. Tests, vet and release builds use the build tag `nod
 ## Releases
 
 A push to main that passes `ci` makes `tag.yml` tag the newest `## vX.Y.Z - date` section of `CHANGELOG.md` if that tag does not exist, and start `release.yml`, which publishes linux zips, SBOMs and the image to `ghcr.io/damnedmaker/any-agents-matrix-connector` and both charts to `oci://ghcr.io/damnedmaker/charts`. To release, move the `## Unreleased` entries into a new `## vX.Y.Z - date` section.
+
+Every release of this program has `self-update`, and the binaries out there depend on it: keep the zip names, `checksums.txt`, `checksums.txt.sigstore.json`, the workflow name `release.yml` and the tags `vX.Y.Z` as they are, or older binaries cannot update.

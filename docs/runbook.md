@@ -80,3 +80,22 @@ Back: delete the `AgentMatrixRoom`, then remove the deny rule.
 The connector keeps its place in the message stream in the account data of the bot, one entry per connector object. The entry holds the place and, for each room, the last message posted or ignored. After a restart it goes on there and reads each room back to that message; a message it had already posted is taken by the operator only once. If the entry is lost, for example after the object got another name, it goes on after the bot's last read message in each room.
 
 It runs as one copy. A restart ends the open upload addresses: ask the agent to call `matrix_send_file` again.
+
+## Update the binary
+
+The chart runs the image: update it with `helm upgrade`. For a release binary that you run yourself, from v0.9.0:
+
+```sh
+any-agents-matrix-connector self-update --check          # print this version and the newest one
+any-agents-matrix-connector self-update                  # install the newest release
+any-agents-matrix-connector self-update --version X.Y.Z  # install this one
+```
+
+It downloads the zip from GitHub, checks that this repository's release workflow signed `checksums.txt` at that version's tag and that the zip matches, and only then replaces the binary. On any failure the old binary stays. It needs to write to the directory of the binary, reach `github.com`, its download host and `tuf-repo-cdn.sigstore.dev` (the Sigstore keys), and uses no GitHub token. It replaces the file whatever installed it, so mise or Homebrew go on showing the version they installed. Restart a running `serve`: it keeps the old release until then.
+
+- **Container:** refused; update the image. A container is recognised by `/.dockerenv`, `/run/.containerenv`, `/var/run/secrets/kubernetes.io/serviceaccount`, or the variable `container` or `KUBERNETES_SERVICE_HOST`. One where none of these is visible (sudo drops variables) is not detected, and the update is lost with the container.
+- **`go install`:** refused; it prints the `go install` command to run.
+- **Older release:** refused without `--allow-downgrade`. Releases before v0.9.0 have no `self-update` to come back with.
+- **Before v0.8.0:** those releases are not signed. `--version X.Y.Z --allow-downgrade --skip-signature` installs one on its checksum alone.
+
+Release and `go install` binaries look for a newer release at most once a day, when a command starts, and print one line on stderr if there is one. The day is kept in the user cache directory; without a writable one there is no check, so the pod of the chart, whose file system is read only, does not look. Turn it off with `UPDATE_NOTICE=false`.

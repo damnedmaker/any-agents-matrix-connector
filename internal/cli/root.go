@@ -25,7 +25,10 @@ func (e *UsageError) Error() string { return e.Err.Error() }
 func (e *UsageError) Unwrap() error { return e.Err }
 
 // Root builds the any-agents-matrix-connector root command.
-func Root() *cobra.Command {
+func Root() *cobra.Command { return newRootCmd(newUpdater()) }
+
+// newRootCmd is Root with u looking for and installing newer releases.
+func newRootCmd(u updater) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "any-agents-matrix-connector",
 		Short:         "Connect Matrix rooms to agent sessions",
@@ -43,11 +46,12 @@ func Root() *cobra.Command {
 			return &UsageError{Err: errors.New("no command given")}
 		},
 	}
+	root.PersistentPreRun = func(cmd *cobra.Command, _ []string) { updateNotice(cmd, u) }
 	root.SetFlagErrorFunc(func(cmd *cobra.Command, err error) error {
 		_, _ = fmt.Fprint(cmd.ErrOrStderr(), cmd.UsageString())
 		return &UsageError{Err: err}
 	})
-	root.AddCommand(newServeCmd(), newVersionCmd())
+	root.AddCommand(newServeCmd(), newVersionCmd(), newSelfUpdateCmd(u))
 	return root
 }
 

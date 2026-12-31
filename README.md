@@ -58,6 +58,10 @@ cosign verify-blob "$signer" "$issuer" --bundle checksums.txt.sigstore.json chec
 
 Then `sha256sum --check --ignore-missing checksums.txt` checks the zips and software lists (`*.sbom.json`) you downloaded. The image carries its software list as a BuildKit SBOM attestation.
 
+### Update a release binary
+
+From v0.9.0 `any-agents-matrix-connector self-update` replaces a release binary with the newest one, after checking its signature. Once a day the program looks for a newer release and says so on stderr; `UPDATE_NOTICE=false` turns that off. [Update the binary](docs/runbook.md#update-the-binary)
+
 ## When not to use it
 
 - Your rooms are encrypted: encrypted rooms are not supported.

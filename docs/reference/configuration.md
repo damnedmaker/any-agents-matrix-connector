@@ -44,6 +44,9 @@ networkPolicy:
 
     any-agents-matrix-connector serve     # run the service
     any-agents-matrix-connector version
+    any-agents-matrix-connector self-update   # replace the binary with a signed release
+
+`self-update` takes `--check`, `--version X.Y.Z`, `--allow-downgrade` and `--skip-signature`: see [update the binary](../runbook.md#update-the-binary).
 
 A missing or wrong setting ends the process with exit code 78 and a message that names the variable, never its value. A wrong command line exits 2.
 
@@ -59,6 +62,7 @@ A missing or wrong setting ends the process with exit code 78 and a message that
 | `METRICS_ADDR` | `:9090` | the chart has no value for it |
 | `LOG_LEVEL` | `INFO` | the chart has no value for it |
 | `SHUTDOWN_GRACE` | `20s` | the chart has no value for it |
+| `UPDATE_NOTICE` | `true` | look for a newer release on GitHub at most once a day and tell about it on stderr; only release and `go install` builds look, and nothing is sent but the request for the release page; an invalid value counts as `false`. The chart has no value for it |
 
 ## Metrics
 
